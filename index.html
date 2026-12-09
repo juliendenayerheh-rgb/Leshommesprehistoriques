@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odyssée Préhistorique — Histoire (5e - 6e primaire)</title>
+  <style>
+    :root {
+      --primary: #9a3412;
+      --primary-dark: #7c2d12;
+      --secondary: #b45309;
+      --accent: #0f766e;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #c2410c;
+      --bg: #fefce8;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e7e5e4;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #d6d3d1;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* En-tête & Navigation */
+    header.topbar {
+      background: linear-gradient(135deg, #7c2d12 0%, #9a3412 55%, #b45309 100%);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(28, 25, 23, 0.15);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 0.8rem;
+      opacity: 0.92;
+    }
+
+    nav.nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    /* Conteneur principal */
+    main.container {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Identification */
+    .login-box {
+      max-width: 560px;
+      margin: 2rem auto;
+      text-align: center;
+    }
+
+    .login-box h2 {
+      font-size: 1.75rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1rem;
+      text-align: left;
+      margin: 1.5rem 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 2px solid #d6d3d1;
+      border-radius: 10px;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Tableau de bord élève */
+    .dashboard-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-tile {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+    }
+
+    .stat-tile .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-tile .value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+    }
+
+    .progress-wrap {
+      background: #e7e5e4;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+      margin: 0.6rem 0 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    /* Niveaux */
+    .level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .level-pill {
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      background: #e7e5e4;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .level-pill.active {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    /* Exercices */
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .badge-pts {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .question-prompt {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #fafaf9;
+      border: 2px solid #d6d3d1;
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #fff7ed;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: #ffedd5;
+    }
+
+    .cloze-box {
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .cloze-select {
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      font-weight: 600;
+      margin: 0 0.2rem;
+    }
+
+    /* Retour immédiat */
+    .feedback-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border-left: 6px solid var(--primary);
+      background: #fafaf9;
+    }
+
+    .feedback-box.ok {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .feedback-box.ko {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    /* Carte mentale & Mémo */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .mm-branch {
+      border-radius: 14px;
+      padding: 1rem;
+      border: 2px solid #d6d3d1;
+      background: #fafaf9;
+    }
+
+    .mm-branch h4 {
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+
+    .mm-node-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid #d6d3d1;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+    }
+
+    .mm-node-btn:hover {
+      border-color: var(--primary);
+      background: #fff7ed;
+    }
+
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .memo-card {
+      background: #fafaf9;
+      border: 1px solid #d6d3d1;
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .memo-card h4 {
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .memo-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.95rem;
+    }
+
+    .memo-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Tableaux enseignant */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #f5f5f4;
+      font-weight: 700;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .brand h1 { font-size: 1.05rem; }
+      button { padding: 0.65rem 0.95rem; font-size: 0.92rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🦴🔥</div>
+        <div>
+          <h1>Odyssée Préhistorique</h1>
+          <small>Histoire — Les différents hommes préhistoriques • 5e &amp; 6e primaire</small>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Navigation principale">
+        <button class="nav-btn active" data-target="screen-game" onclick="showScreen('screen-game')">🎮 Jeu</button>
+        <button class="nav-btn" data-target="screen-revision" onclick="showScreen('screen-revision')">🧠 Carte mentale &amp; Mémo</button>
+        <button class="nav-btn" data-target="screen-teacher" onclick="openTeacherSpace()">👩‍🏫 Espace enseignant</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ÉCRAN D'IDENTIFICATION -->
+    <section id="screen-login" class="screen active">
+      <div class="card login-box">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🦴🗿🔥</div>
+        <h2>Bienvenue dans Odyssée Préhistorique !</h2>
+        <p style="color: var(--muted); margin-top: 0.4rem;">
+          Explore la Préhistoire : de Toumaï et des Australopithèques jusqu'à l'Homo sapiens, en passant par les premiers outils, la maîtrise du feu, l'art et la sédentarisation[cite: 38, 43, 63].
+        </p>
+
+        <form id="login-form" class="form-grid" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="student-firstname">Prénom *</label>
+            <input type="text" id="student-firstname" required placeholder="Ex. : Noah" autocomplete="given-name" />
+          </div>
+          <div class="form-group">
+            <label for="student-lastname">Nom *</label>
+            <input type="text" id="student-lastname" required placeholder="Ex. : Martin" autocomplete="family-name" />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 0.9rem;">
+            🚀 Commencer à jouer
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ÉCRAN DE JEU -->
+    <section id="screen-game" class="screen">
+      <div id="welcome-banner" class="card" style="background: #fff7ed; border-color: #fdba74;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <strong id="welcome-text" style="font-size: 1.1rem; color: var(--primary-dark);"></strong>
+            <p id="resume-info" style="font-size: 0.9rem; color: var(--muted);"></p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button class="btn-secondary" onclick="showScreen('screen-revision')">📖 Ouvrir la carte mentale / mémo</button>
+            <button class="btn-secondary" onclick="switchStudent()">Changer d'élève</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tableau de bord élève -->
+      <div class="dashboard-bar" id="student-dashboard">
+        <div class="stat-tile">
+          <div class="label">Élève</div>
+          <div class="value" id="dash-name">—</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: var(--secondary);">
+          <div class="label">Score actuel</div>
+          <div class="value" id="dash-score">0 pts</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: var(--success);">
+          <div class="label">Réussite</div>
+          <div class="value" id="dash-rate">0 %</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: var(--accent);">
+          <div class="label">Questions faites</div>
+          <div class="value" id="dash-done">0 / 0</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: #16a34a;">
+          <div class="label">Bonnes / Erreurs</div>
+          <div class="value" id="dash-wl">0 / 0</div>
+        </div>
+        <div class="stat-tile" style="border-left-color: #7c3aed;">
+          <div class="label">Meilleur score</div>
+          <div class="value" id="dash-best">0 %</div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600;">
+        <span>Progression dans la session</span>
+        <span id="progress-label">0 %</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div id="weak-topics-box" class="card" style="padding: 0.9rem 1.2rem; display: none;">
+        <strong>📌 Notions à encore travailler :</strong>
+        <span id="weak-topics-list" style="color: var(--warning); font-weight: 600;"></span>
+      </div>
+
+      <!-- Niveaux -->
+      <div class="level-pills" id="level-pills">
+        <button class="level-pill active" data-level="all" onclick="setLevelFilter('all')">Tous les défis</button>
+        <button class="level-pill" data-level="1" onclick="setLevelFilter(1)">Niveau 1 : Repères &amp; découvertes</button>
+        <button class="level-pill" data-level="2" onclick="setLevelFilter(2)">Niveau 2 : Mode de vie &amp; outils</button>
+        <button class="level-pill" data-level="3" onclick="setLevelFilter(3)">Niveau 3 : Enquêtes &amp; synthèses</button>
+      </div>
+
+      <!-- Zone d'exercice -->
+      <div id="question-card" class="card"></div>
+
+      <!-- Bilan -->
+      <div id="summary-card" class="card" style="display: none;"></div>
+    </section>
+
+    <!-- CARTE MENTALE & FICHES MÉMO -->
+    <section id="screen-revision" class="screen">
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <h2>🧠 Espace de révision — Les différents hommes préhistoriques</h2>
+            <p style="color: var(--muted);">Consulte la carte mentale ou les fiches mémo à tout moment sans perdre ta progression.</p>
+          </div>
+          <button class="btn-primary" onclick="showScreen('screen-game')">⬅️ Retour au jeu</button>
+        </div>
+
+        <div class="actions-row" style="margin-top: 1rem;">
+          <button class="btn-primary" id="tab-mm" onclick="switchRevisionTab('mm')">🗺️ Carte mentale interactive</button>
+          <button class="btn-secondary" id="tab-memo" onclick="switchRevisionTab('memo')">📒 Fiches mémo</button>
+        </div>
+      </div>
+
+      <div id="revision-mm" class="card">
+        <h3>Carte mentale : Les différents hommes préhistoriques (clique sur une branche)</h3>
+        <div id="mm-detail" class="feedback-box" style="margin-top: 0.85rem;">
+          <strong>💡 Astuce :</strong> Clique sur un élément de la carte mentale ci-dessous pour afficher sa fiche détaillée.
+        </div>
+        <div class="mindmap-grid">
+          <div class="mm-branch" style="border-color: #9a3412;">
+            <h4 style="color: #7c2d12;">🦴 Hominidés &amp; Toumaï</h4>
+            <button class="mm-node-btn" onclick="showMmDetail('Hominidés & ancêtre commun', 'L’Homme ne descend pas du singe mais en partage un lointain cousinage / ancêtre commun. Les hominidés sont des primates proches de l’Homme ; les premiers vestiges anciens ont été retrouvés en Afrique (berceau de l’humanité).')">Hominidés &amp; berceau de l’humanité</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Toumaï (environ -7 millions d’années)', 'Découvert au Tchad (Afrique) en 2001, c’est le plus ancien ancêtre connu à ce jour, près d’une zone boisée au bord de l’eau, sans maîtrise du feu ni outils en pierre taillée connus.')">Toumaï (-7 millions d’années)</button>
+          </div>
+
+          <div class="mm-branch" style="border-color: #b45309;">
+            <h4 style="color: #92400e;">👣 Australopithèques &amp; Lucy</h4>
+            <button class="mm-node-btn" onclick="showMmDetail('Australopithèques (environ -4 à -2 millions d’années)', 'Premiers hominidés à marcher debout (bipèdes) en Afrique orientale et australe. Nomades, ils se nourrissent de fruits, feuilles, racines, insectes et parfois petits animaux, sans avoir encore développé d’outils de pierre.')">Australopithèques</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Lucy (-3,2 millions d’années)', 'Fossile célèbre découvert en 1974 en Éthiopie : elle marchait debout sur deux pieds tout en pouvant encore grimper dans les arbres.')">Lucy (-3,2 millions d’années)</button>
+          </div>
+
+          <div class="mm-branch" style="border-color: #0f766e;">
+            <h4 style="color: #115e59;">🪨 Homo habilis &amp; Homo erectus</h4>
+            <button class="mm-node-btn" onclick="showMmDetail('Homo habilis (environ -2,5 à -1,5 million d’années)', '« Habile » (doué de ses mains) : premier à fabriquer/utiliser des outils de pierre (galets aménagés), bipède, nomade en Afrique.')">Homo habilis (« homme habile »)</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Homo erectus (environ -1,8 million à -300 000 ans)', '« Qui tient debout » : l’un des premiers à sortir d’Afrique vers l’Eurasie (Asie, Europe), il maîtrise/utilise le feu pour se réchauffer, se protéger et cuire ses aliments, et fabrique des outils plus élaborés (dont des bifaces).')">Homo erectus &amp; le feu</button>
+          </div>
+
+          <div class="mm-branch" style="border-color: #4338ca;">
+            <h4 style="color: #3730a3;">🎨 Néandertal &amp; Homo sapiens</h4>
+            <button class="mm-node-btn" onclick="showMmDetail('Homme de Néandertal (environ -400 000 à -30 000 ans)', 'Vit en Europe et en Asie, nomade, maîtrise le feu, fabrique des outils/armes, confectionne des bijoux et enterre ses morts. Il a coexisté avec l’Homo sapiens avant de disparaître vers -30 000 ans.')">Homme de Néandertal</button>
+            <button class="mm-node-btn" onclick="showMmDetail('Homo sapiens (à partir d’environ -300 000 ans jusqu’à aujourd’hui)', '« Homme qui sait » : présent sur tous les continents, réalise des peintures rupestres (ex. Lascaux, Chauvet), puis devient sédentaire avec l’agriculture et la construction de villages (Néolithique, jusqu’à l’écriture vers -3 000).')">Homo sapiens (« homme qui sait »)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="revision-memo" class="card" style="display: none;">
+        <h3>Fiches mémo par thème</h3>
+        <div class="memo-grid" style="margin-top: 1rem;">
+          <div class="memo-card">
+            <h4>Fiche 1 — Ordre chronologique &amp; repères</h4>
+            <ul>
+              <li><strong>Toumaï</strong> (vers -7 millions d’années, Tchad) → <strong>Australopithèques</strong> (dont <strong>Lucy</strong>, -3,2 millions d’années, Éthiopie).</li>
+              <li><strong>Homo habilis</strong> → <strong>Homo erectus</strong> → <strong>Homme de Néandertal</strong> → <strong>Homo sapiens</strong> (espèce actuelle).</li>
+              <li>La Préhistoire s’achève avec l’apparition de l’<strong>écriture</strong> (vers -3 000).</li>
+              <li><strong>Erreur fréquente :</strong> dire que l’Homme descend du singe (il partage un lointain cousinage / ancêtre commun).</li>
+            </ul>
+          </div>
+
+          <div class="memo-card">
+            <h4>Fiche 2 — Outils, feu &amp; progrès</h4>
+            <ul>
+              <li><strong>Homo habilis :</strong> premier à utiliser des outils de pierre (galets aménagés).</li>
+              <li><strong>Homo erectus :</strong> premier à utiliser/maîtriser le <strong>feu</strong> (chaleur, protection, cuisson des aliments) et à quitter l’Afrique.</li>
+              <li><strong>Homme de Néandertal :</strong> enterre ses morts et fabrique des bijoux.</li>
+              <li><strong>Erreur fréquente :</strong> attribuer la maîtrise du feu à Lucy ou à l’Homo habilis.</li>
+            </ul>
+          </div>
+
+          <div class="memo-card">
+            <h4>Fiche 3 — Nomadisme &amp; sédentarisation</h4>
+            <ul>
+              <li><strong>Nomade :</strong> se déplace sans maison fixe (pour chercher sa nourriture / suivre les troupeaux).</li>
+              <li><strong>Sédentaire :</strong> s’installe durablement dans des villages avec l’<strong>agriculture</strong> (avec l’<strong>Homo sapiens</strong>).</li>
+              <li><strong>Berceau de l’humanité :</strong> l’<strong>Afrique</strong>, où les plus anciennes traces ont été retrouvées.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACE ENSEIGNANT -->
+    <section id="screen-teacher" class="screen">
+      <div id="teacher-auth-card" class="card" style="max-width: 520px; margin: 1.5rem auto;">
+        <h2>🔐 Espace enseignant</h2>
+        <p id="teacher-auth-msg" style="color: var(--muted); margin: 0.5rem 0 1rem;"></p>
+        <form onsubmit="handleTeacherAuth(event)" class="form-grid">
+          <div class="form-group">
+            <label for="teacher-pass">Code / mot de passe enseignant</label>
+            <input type="password" id="teacher-pass" required placeholder="Saisissez votre code d'accès" />
+          </div>
+          <div class="form-group" id="teacher-pass-confirm-group" style="display: none;">
+            <label for="teacher-pass-confirm">Confirmer le code enseignant</label>
+            <input type="password" id="teacher-pass-confirm" placeholder="Confirmez votre code" />
+          </div>
+          <button type="submit" class="btn-primary" id="teacher-auth-btn">Accéder au tableau de bord</button>
+        </form>
+      </div>
+
+      <div id="teacher-panel" style="display: none;">
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <div>
+              <h2>👩‍🏫 Tableau de bord enseignant</h2>
+              <p style="color: var(--muted);">Statistiques collectives, suivi individuel et export des résultats (stockage local sur cet appareil).</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <button class="btn-success" onclick="exportCSV()">📊 Exporter CSV / Excel</button>
+              <button class="btn-danger" onclick="resetAllResults()">🗑️ Réinitialiser</button>
+              <button class="btn-secondary" onclick="lockTeacher()">🔒 Verrouiller</button>
+            </div>
+          </div>
+
+          <div class="dashboard-bar" id="class-stats" style="margin-top: 1.25rem;"></div>
+          <div id="class-insights" class="feedback-box" style="margin-top: 0.5rem;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Résultats individuels des élèves</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.85rem;">
+            <input type="text" id="search-student" oninput="renderTeacherTable()" placeholder="Rechercher un prénom ou un nom..." style="padding: 0.6rem 0.9rem; border: 2px solid #d6d3d1; border-radius: 10px; min-width: 240px;" />
+            <select id="sort-students" onchange="renderTeacherTable()" style="padding: 0.6rem 0.9rem; border: 2px solid #d6d3d1; border-radius: 10px;">
+              <option value="recent">Tri : plus récent</option>
+              <option value="score_desc">Tri : meilleur score</option>
+              <option value="name_asc">Tri : nom (A → Z)</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Élève</th>
+                  <th>Date</th>
+                  <th>Score</th>
+                  <th>Réussite</th>
+                  <th>Bonnes / Fausses</th>
+                  <th>Temps</th>
+                  <th>Tentatives</th>
+                  <th>Détail</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-tbody"></tbody>
+            </table>
+          </div>
+          <div id="attempt-detail-box" class="feedback-box" style="display: none; margin-top: 1rem;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       QUESTIONS BASÉES STRICTEMENT SUR LES DOCUMENTS FOURNIS
+       ===================================================================== */
+    const QUESTIONS = [
+      {
+        id: "h1",
+        level: 1,
+        topic: "Origines & Toumaï",
+        type: "mcq",
+        points: 10,
+        prompt: "Pourquoi appelle-t-on l'Afrique le « berceau de l'humanité » ?",
+        options: [
+          "Parce qu'on y a retrouvé les traces les plus anciennes de nos ancêtres",
+          "Parce que tous les hommes préhistoriques y sont restés jusqu'à aujourd'hui",
+          "Parce que l'écriture y a été inventée en premier"
+        ],
+        answer: 0,
+        explanation: "C'est en Afrique que l'on a retrouvé les vestiges les plus anciens des différents ancêtres de l'Homme (comme Toumaï au Tchad ou Lucy en Éthiopie)."
+      },
+      {
+        id: "h2",
+        level: 1,
+        topic: "Australopithèques & Lucy",
+        type: "vf",
+        points: 10,
+        prompt: "Vrai ou Faux : « Lucy est un fossile découvert en Éthiopie ; elle marchait debout mais pouvait encore grimper dans les arbres. »",
+        isTrue: true,
+        correction: "Vrai : Lucy est un Australopithèque découvert en 1974 en Éthiopie, bipède tout en étant capable de grimper dans les arbres.",
+        explanation: "Les Australopithèques sont les premiers hominidés à marcher debout, tout en gardant des capacités pour grimper dans les arbres."
+      },
+      {
+        id: "h3",
+        level: 1,
+        topic: "Sens des mots",
+        type: "mcq",
+        points: 10,
+        prompt: "Que signifie « Homo sapiens » ?",
+        options: [
+          "Homme habile",
+          "Homme qui sait",
+          "Homme qui se tient debout"
+        ],
+        answer: 1,
+        explanation: "« Homo sapiens » signifie « homme qui sait », « Homo habilis » signifie « homme habile » et « Homo erectus » signifie « homme qui tient debout »."
+      },
+      {
+        id: "h4",
+        level: 1,
+        topic: "Chronologie",
+        type: "order",
+        points: 15,
+        prompt: "Replace ces représentants de la Préhistoire dans l'ordre d'apparition (du plus ancien au plus récent) :",
+        steps: [
+          "Toumaï (vers -7 millions d'années)",
+          "Australopithèques (dont Lucy, vers -3,2 millions d'années)",
+          "Homo habilis",
+          "Homo erectus",
+          "Homme de Néandertal",
+          "Homo sapiens"
+        ],
+        explanation: "Ordre chronologique d'apparition : Toumaï → Australopithèques → Homo habilis → Homo erectus → Homme de Néandertal → Homo sapiens."
+      },
+      {
+        id: "h5",
+        level: 2,
+        topic: "Outils & Feu",
+        type: "cloze",
+        points: 15,
+        prompt: "Complète ce texte sur l'Homo erectus (attention, il y a un intrus dans les propositions) :",
+        templateParts: [
+          "L'Homo erectus est l'un des premiers à quitter l'Afrique pour l'Eurasie. Il a commencé à utiliser le ",
+          " pour se réchauffer, se protéger et ",
+          " ses aliments. Contrairement à l'Homo sapiens devenu sédentaire avec l'agriculture, il est ",
+          " (il n'a pas de maison fixe)."
+        ],
+        blanks: [
+          { options: ["feu", "sédentaire", "cuire", "nomade"], answer: "feu" },
+          { options: ["cuire", "feu", "nomade", "sédentaire"], answer: "cuire" },
+          { options: ["nomade", "sédentaire", "cuire", "feu"], answer: "nomade" }
+        ],
+        explanation: "L'Homo erectus utilise le feu pour se protéger, se réchauffer et cuire sa nourriture, et reste nomade (« sédentaire » est l'intrus ici)."
+      },
+      {
+        id: "h6",
+        level: 2,
+        topic: "Énigmes « Qui suis-je ? »",
+        type: "riddle_group",
+        points: 20,
+        prompt: "Résous ces trois énigmes (« Qui suis-je ? ») :",
+        riddles: [
+          {
+            clue: "Je suis le premier hominidé à fabriquer/utiliser des outils de pierre (comme des galets aménagés) et mon nom veut dire « habile ».",
+            options: ["Homo habilis", "Toumaï", "Homo sapiens"],
+            answer: 0
+          },
+          {
+            clue: "J'ai vécu en Europe et en Asie, j'ai fabriqué des bijoux et j'ai enterré mes morts.",
+            options: ["Australopithèque", "Homme de Néandertal", "Toumaï"],
+            answer: 1
+          },
+          {
+            clue: "Je suis l'espèce humaine actuelle, j'ai laissé des peintures dans des grottes et je suis devenu sédentaire avec l'agriculture.",
+            options: ["Homo erectus", "Homo habilis", "Homo sapiens"],
+            answer: 2
+          }
+        ],
+        explanation: "Homo habilis est lié aux premiers outils de pierre ; l'Homme de Néandertal enterre ses morts et fait des bijoux ; l'Homo sapiens est l'espèce actuelle, artiste et sédentaire avec l'agriculture."
+      },
+      {
+        id: "h7",
+        level: 2,
+        topic: "Hominidés & évolution",
+        type: "vf",
+        points: 10,
+        prompt: "Vrai ou Faux : « L'Homme descend directement du singe. »",
+        isTrue: false,
+        correction: "Faux : l'Homme ne descend pas du singe, mais en est un lointain cousin (ils partagent des liens de parenté / un ancêtre commun éloigné).",
+        explanation: "Comme le rappelle le portfolio, l'Homme ne descend pas du singe mais est un lointain cousin."
+      },
+      {
+        id: "h8",
+        level: 2,
+        topic: "Nomade ou sédentaire",
+        type: "mcq",
+        points: 15,
+        prompt: "Quelle transformation majeure permet à l'Homo sapiens de devenir sédentaire ?",
+        options: [
+          "L'invention de l'agriculture et la construction de villages",
+          "La découverte des premiers galets taillés",
+          "La fin de l'écriture"
+        ],
+        answer: 0,
+        explanation: "Avec l'agriculture et la construction de villages, l'Homo sapiens devient sédentaire au lieu de se déplacer constamment pour suivre les troupeaux."
+      },
+      {
+        id: "h9",
+        level: 3,
+        topic: "Analyse de situations",
+        type: "mcq",
+        points: 20,
+        prompt: "On retrouve un biface en pierre taillée : peut-on dire que Lucy l'utilisait déjà ?",
+        options: [
+          "Non, Lucy est un Australopithèque et les outils de pierre apparaissent plus tard avec l'Homo habilis (puis se perfectionnent ensuite)",
+          "Oui, Lucy fabriquait déjà des bifaces et des villages",
+          "Oui, Toumaï avait déjà inventé le biface"
+        ],
+        answer: 0,
+        explanation: "Lucy est un Australopithèque : les outils de pierre apparaissent avec l'Homo habilis et évoluent ensuite (notamment avec l'Homo erectus)."
+      },
+      {
+        id: "h10",
+        level: 3,
+        topic: "Repères de la Préhistoire",
+        type: "mcq",
+        points: 15,
+        prompt: "Quel événement marque traditionnellement la fin de la Préhistoire sur la frise chronologique ?",
+        options: [
+          "L'apparition de l'écriture (vers -3 000)",
+          "L'arrivée de Lucy en Éthiopie",
+          "La disparition des dinosaures"
+        ],
+        answer: 0,
+        explanation: "L'apparition de l'écriture (vers -3 000) marque la fin de la Préhistoire et le passage à l'Histoire."
+      },
+      {
+        id: "h11",
+        level: 3,
+        topic: "Néandertal & Sapiens",
+        type: "vf",
+        points: 15,
+        prompt: "Vrai ou Faux : « L'Homme de Néandertal et l'Homo sapiens ont coexisté pendant une période avant la disparition de Néandertal vers -30 000 ans. »",
+        isTrue: true,
+        correction: "Vrai : l'Homme de Néandertal a coexisté avec les premiers Homo sapiens puis a disparu vers -30 000 ans.",
+        explanation: "Le portfolio indique bien que Néandertal et Homo sapiens ont coexisté avant la disparition de Néandertal vers -30 000 ans."
+      },
+      {
+        id: "h12",
+        level: 3,
+        topic: "Art & traces de vie",
+        type: "mcq",
+        points: 20,
+        prompt: "Quelle activité est caractéristique de l'Homo sapiens dans les documents ?",
+        options: [
+          "La réalisation de peintures dans des grottes (comme Lascaux ou Chauvet) et l'agriculture",
+          "La construction de fusées",
+          "L'invention de la machine à vapeur"
+        ],
+        answer: 0,
+        explanation: "L'Homo sapiens a laissé des peintures/fresques (comme Chauvet et Lascaux) et a développé l'agriculture et les villages."
+      }
+    ];
+
+    /* =====================================================================
+       ÉTAT & SAUVEGARDE LOCALE
+       ===================================================================== */
+    const STORAGE_KEY_STUDENTS = "odyssee_prehistoire_students_v1";
+    const STORAGE_KEY_TEACHER_HASH = "odyssee_prehistoire_teacher_hash_v1";
+
+    let appState = {
+      currentStudent: null,
+      levelFilter: "all",
+      currentIndex: 0,
+      sessionAnswers: {},
+      sessionStartedAt: null,
+      reviewOnlyIds: null,
+      selectedOrder: [],
+      riddleChoices: {}
+    };
+
+    function loadStudentsDB() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENTS) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStudentsDB(db) {
+      localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(db));
+    }
+
+    function normalizeStudentKey(firstName, lastName) {
+      return `${firstName.trim().toLowerCase()}__${lastName.trim().toLowerCase()}`;
+    }
+
+    function getActiveQuestions() {
+      if (Array.isArray(appState.reviewOnlyIds)) {
+        return QUESTIONS.filter(q => appState.reviewOnlyIds.includes(q.id));
+      }
+      if (appState.levelFilter === "all") return QUESTIONS;
+      return QUESTIONS.filter(q => q.level === Number(appState.levelFilter));
+    }
+
+    function showScreen(screenId) {
+      if (screenId !== "screen-login" && screenId !== "screen-teacher" && !appState.currentStudent) {
+        screenId = "screen-login";
+      }
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === screenId);
+      });
+
+      if (screenId === "screen-game" && appState.currentStudent) {
+        updateDashboard();
+        renderQuestionOrSummary();
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const firstName = document.getElementById("student-firstname").value.trim();
+      const lastName = document.getElementById("student-lastname").value.trim();
+      if (!firstName || !lastName) return;
+
+      const key = normalizeStudentKey(firstName, lastName);
+      const db = loadStudentsDB();
+
+      if (!db[key]) {
+        db[key] = { firstName, lastName, attempts: [], inProgress: null };
+      }
+
+      appState.currentStudent = { firstName, lastName, key };
+      appState.reviewOnlyIds = null;
+
+      if (db[key].inProgress && Object.keys(db[key].inProgress.answers || {}).length > 0) {
+        appState.sessionAnswers = db[key].inProgress.answers;
+        appState.currentIndex = db[key].inProgress.currentIndex || 0;
+        appState.sessionStartedAt = db[key].inProgress.startedAt || Date.now();
+        document.getElementById("resume-info").textContent = "Partie retrouvée : tu peux reprendre là où tu t'étais arrêté !";
+      } else {
+        appState.sessionAnswers = {};
+        appState.currentIndex = 0;
+        appState.sessionStartedAt = Date.now();
+        document.getElementById("resume-info").textContent = "Nouvelle exploration démarrée. Bon voyage dans le temps !";
+      }
+
+      saveStudentsDB(db);
+      document.getElementById("welcome-text").textContent = `Bonjour ${firstName} ${lastName} ! Prêt(e) pour ton voyage préhistorique ?`;
+      showScreen("screen-game");
+    }
+
+    function switchStudent() {
+      persistInProgress();
+      appState.currentStudent = null;
+      document.getElementById("login-form").reset();
+      showScreen("screen-login");
+    }
+
+    function persistInProgress() {
+      if (!appState.currentStudent) return;
+      const db = loadStudentsDB();
+      const rec = db[appState.currentStudent.key];
+      if (!rec) return;
+      rec.inProgress = {
+        currentIndex: appState.currentIndex,
+        answers: appState.sessionAnswers,
+        startedAt: appState.sessionStartedAt || Date.now()
+      };
+      saveStudentsDB(db);
+    }
+
+    function updateDashboard() {
+      if (!appState.currentStudent) return;
+      const db = loadStudentsDB();
+      const rec = db[appState.currentStudent.key];
+      const activeQs = getActiveQuestions();
+
+      let score = 0;
+      let maxPoints = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const weakTopics = new Set();
+
+      activeQs.forEach(q => {
+        maxPoints += q.points;
+        const ans = appState.sessionAnswers[q.id];
+        if (ans) {
+          score += ans.earnedPoints || 0;
+          if (ans.correct) correctCount++;
+          else {
+            wrongCount++;
+            weakTopics.add(q.topic);
+          }
+        }
+      });
+
+      const doneInView = activeQs.filter(q => Boolean(appState.sessionAnswers[q.id])).length;
+      const totalAnswered = correctCount + wrongCount;
+      const rate = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+      const progressPct = activeQs.length > 0 ? Math.round((doneInView / activeQs.length) * 100) : 0;
+      const bestAttempt = (rec && rec.attempts && rec.attempts.length)
+        ? Math.max(...rec.attempts.map(a => a.rate))
+        : rate;
+
+      document.getElementById("dash-name").textContent = appState.currentStudent.firstName;
+      document.getElementById("dash-score").textContent = `${score} / ${maxPoints || 0} pts`;
+      document.getElementById("dash-rate").textContent = `${rate} %`;
+      document.getElementById("dash-done").textContent = `${doneInView} / ${activeQs.length}`;
+      document.getElementById("dash-wl").textContent = `${correctCount} / ${wrongCount}`;
+      document.getElementById("dash-best").textContent = `${bestAttempt} %`;
+
+      document.getElementById("progress-fill").style.width = `${progressPct}%`;
+      document.getElementById("progress-label").textContent = `${progressPct} %`;
+
+      const weakBox = document.getElementById("weak-topics-box");
+      if (weakTopics.size > 0) {
+        weakBox.style.display = "block";
+        document.getElementById("weak-topics-list").textContent = Array.from(weakTopics).join(" • ");
+      } else {
+        weakBox.style.display = "none";
+      }
+    }
+
+    function setLevelFilter(level) {
+      appState.levelFilter = level;
+      appState.reviewOnlyIds = null;
+      appState.currentIndex = 0;
+      document.querySelectorAll(".level-pill").forEach(p => {
+        p.classList.toggle("active", String(p.dataset.level) === String(level));
+      });
+      document.getElementById("summary-card").style.display = "none";
+      document.getElementById("question-card").style.display = "block";
+      updateDashboard();
+      renderQuestionOrSummary();
+    }
+
+    let tempChoice = null;
+
+    function renderQuestionOrSummary() {
+      const qs = getActiveQuestions();
+      const qCard = document.getElementById("question-card");
+      const sumCard = document.getElementById("summary-card");
+
+      if (appState.currentIndex >= qs.length) {
+        qCard.style.display = "none";
+        renderFinalSummary(qs);
+        return;
+      }
+
+      sumCard.style.display = "none";
+      qCard.style.display = "block";
+      tempChoice = null;
+      appState.selectedOrder = [];
+      appState.riddleChoices = {};
+
+      const q = qs[appState.currentIndex];
+      const existing = appState.sessionAnswers[q.id];
+
+      let bodyHtml = "";
+      if (q.type === "mcq") {
+        bodyHtml = `<div class="options-list" id="mcq-options">` +
+          q.options.map((opt, idx) =>
+            `<button type="button" class="option-btn" onclick="selectMcq(${idx}, this)">${String.fromCharCode(65 + idx)}. ${opt}</button>`
+          ).join("") +
+          `</div>`;
+      } else if (q.type === "vf") {
+        bodyHtml = `<div class="options-list" id="vf-options">
+          <button type="button" class="option-btn" onclick="selectVf(true, this)">✅ Vrai</button>
+          <button type="button" class="option-btn" onclick="selectVf(false, this)">❌ Faux</button>
+        </div>`;
+      } else if (q.type === "order") {
+        bodyHtml = `<p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 0.5rem;">Clique sur les étapes de la plus ancienne à la plus récente :</p>
+          <div class="options-list">` +
+          q.steps.map((st, idx) =>
+            `<button type="button" class="option-btn" id="ord-btn-${idx}" onclick="pickOrderStep(${idx})">${st}</button>`
+          ).join("") +
+          `</div>
+          <div style="margin-top: 0.6rem; display: flex; justify-content: space-between; align-items: center;">
+            <span id="order-status" style="font-weight: 600;">Étapes choisies : 0 / ${q.steps.length}</span>
+            <button type="button" class="btn-secondary" style="padding: 0.45rem 0.8rem; font-size: 0.85rem;" onclick="renderQuestionOrSummary()">Réinitialiser</button>
+          </div>`;
+      } else if (q.type === "cloze") {
+        let htmlText = "";
+        q.templateParts.forEach((part, idx) => {
+          htmlText += part;
+          if (idx < q.blanks.length) {
+            const opts = q.blanks[idx].options
+              .map(o => `<option value="${o}">${o}</option>`)
+              .join("");
+            htmlText += `<select class="cloze-select" id="cloze-${idx}"><option value="">-- choisir --</option>${opts}</select>`;
+          }
+        });
+        bodyHtml = `<div class="cloze-box">${htmlText}</div>`;
+      } else if (q.type === "riddle_group") {
+        bodyHtml = q.riddles.map((r, rIdx) => `
+          <div style="background: #fafaf9; border: 1px solid #d6d3d1; border-radius: 12px; padding: 0.9rem; margin-bottom: 0.85rem;">
+            <p style="font-weight: 600; margin-bottom: 0.5rem;">Énigme ${rIdx + 1} : ${r.clue}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              ${r.options.map((opt, oIdx) =>
+                `<button type="button" class="option-btn" style="width: auto; flex: 1 1 180px;" id="rid-${rIdx}-${oIdx}" onclick="pickRiddle(${rIdx}, ${oIdx})">${opt}</button>`
+              ).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      let feedbackHtml = "";
+      if (existing) {
+        feedbackHtml = `<div class="feedback-box ${existing.correct ? "ok" : "ko"}">
+          <strong>${existing.correct ? "✅ Bravo ! Réponse validée." : "❌ À revoir."}</strong>
+          <p style="margin-top: 0.35rem;">${existing.detail}</p>
+        </div>`;
+      }
+
+      qCard.innerHTML = `
+        <div class="question-header">
+          <div>
+            <span class="badge">Niveau ${q.level} • ${q.topic}</span>
+            <span class="badge badge-pts">+${q.points} pts</span>
+          </div>
+          <span style="font-weight: 700; color: var(--muted);">Question ${appState.currentIndex + 1} / ${qs.length}</span>
+        </div>
+        <div class="question-prompt">${q.prompt}</div>
+        ${bodyHtml}
+        <div class="actions-row">
+          <button type="button" class="btn-primary" id="btn-validate" onclick="validateCurrentQuestion()" ${existing ? "disabled" : ""}>Valider ma réponse</button>
+          <button type="button" class="btn-secondary" onclick="prevQuestion()" ${appState.currentIndex === 0 ? "disabled" : ""}>⬅️ Précédente</button>
+          <button type="button" class="btn-accent" onclick="nextQuestion()">${appState.currentIndex + 1 === qs.length ? "Voir mon bilan 🏁" : "Suivante ➡️"}</button>
+        </div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function selectMcq(idx, btn) {
+      tempChoice = idx;
+      document.querySelectorAll("#mcq-options .option-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function selectVf(val, btn) {
+      tempChoice = val;
+      document.querySelectorAll("#vf-options .option-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function pickOrderStep(idx) {
+      if (appState.selectedOrder.includes(idx)) return;
+      appState.selectedOrder.push(idx);
+      const pos = appState.selectedOrder.length;
+      const btn = document.getElementById(`ord-btn-${idx}`);
+      btn.classList.add("selected");
+      btn.textContent = `[${pos}] ${btn.textContent}`;
+      document.getElementById("order-status").textContent = `Étapes choisies : ${pos} / 6`;
+    }
+
+    function pickRiddle(rIdx, oIdx) {
+      appState.riddleChoices[rIdx] = oIdx;
+      const q = getActiveQuestions()[appState.currentIndex];
+      q.riddles[rIdx].options.forEach((_, idx) => {
+        document.getElementById(`rid-${rIdx}-${idx}`).classList.toggle("selected", idx === oIdx);
+      });
+    }
+
+    function validateCurrentQuestion() {
+      const qs = getActiveQuestions();
+      const q = qs[appState.currentIndex];
+      let correct = false;
+      let detail = q.explanation;
+
+      if (q.type === "mcq") {
+        if (tempChoice === null) return;
+        correct = tempChoice === q.answer;
+      } else if (q.type === "vf") {
+        if (tempChoice === null) return;
+        correct = tempChoice === q.isTrue;
+        detail = `${q.correction} — ${q.explanation}`;
+      } else if (q.type === "order") {
+        correct =
+          appState.selectedOrder.length === q.steps.length &&
+          appState.selectedOrder.every((val, idx) => val === idx);
+      } else if (q.type === "cloze") {
+        const vals = q.blanks.map((_, i) => document.getElementById(`cloze-${i}`).value);
+        if (vals.some(v => !v)) return;
+        correct = vals.every((v, i) => v === q.blanks[i].answer);
+      } else if (q.type === "riddle_group") {
+        if (Object.keys(appState.riddleChoices).length < q.riddles.length) return;
+        correct = q.riddles.every((r, idx) => appState.riddleChoices[idx] === r.answer);
+      }
+
+      appState.sessionAnswers[q.id] = {
+        correct,
+        earnedPoints: correct ? q.points : 0,
+        detail,
+        topic: q.topic,
+        level: q.level
+      };
+
+      persistInProgress();
+      updateDashboard();
+      renderQuestionOrSummary();
+    }
+
+    function prevQuestion() {
+      if (appState.currentIndex > 0) {
+        appState.currentIndex--;
+        persistInProgress();
+        renderQuestionOrSummary();
+      }
+    }
+
+    function nextQuestion() {
+      const qs = getActiveQuestions();
+      if (appState.currentIndex + 1 < qs.length) {
+        appState.currentIndex++;
+        persistInProgress();
+        renderQuestionOrSummary();
+      } else {
+        appState.currentIndex = qs.length;
+        saveCompletedAttempt(qs);
+        renderQuestionOrSummary();
+      }
+    }
+
+    function saveCompletedAttempt(qs) {
+      if (!appState.currentStudent) return;
+      const db = loadStudentsDB();
+      const rec = db[appState.currentStudent.key];
+      if (!rec) return;
+
+      let score = 0;
+      let maxPoints = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const mastered = new Set();
+      const toReview = new Set();
+
+      qs.forEach(q => {
+        maxPoints += q.points;
+        const ans = appState.sessionAnswers[q.id];
+        if (ans && ans.correct) {
+          score += ans.earnedPoints;
+          correctCount++;
+          mastered.add(q.topic);
+        } else {
+          wrongCount++;
+          toReview.add(q.topic);
+        }
+      });
+
+      const total = correctCount + wrongCount;
+      const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - (appState.sessionStartedAt || Date.now())) / 1000));
+
+      rec.attempts.push({
+        date: new Date().toLocaleString("fr-BE"),
+        score,
+        maxPoints,
+        rate,
+        correctCount,
+        wrongCount,
+        elapsedSec,
+        mastered: Array.from(mastered),
+        toReview: Array.from(toReview),
+        answers: { ...appState.sessionAnswers }
+      });
+
+      rec.inProgress = null;
+      saveStudentsDB(db);
+    }
+
+    function renderFinalSummary(qs) {
+      const sumCard = document.getElementById("summary-card");
+      sumCard.style.display = "block";
+
+      let score = 0;
+      let maxPoints = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const failedIds = [];
+      const mastered = new Set();
+      const toReview = new Set();
+
+      qs.forEach(q => {
+        maxPoints += q.points;
+        const ans = appState.sessionAnswers[q.id];
+        if (ans && ans.correct) {
+          score += ans.earnedPoints;
+          correctCount++;
+          mastered.add(q.topic);
+        } else {
+          wrongCount++;
+          failedIds.push(q.id);
+          toReview.add(q.topic);
+        }
+      });
+
+      const rate = qs.length > 0 ? Math.round((correctCount / qs.length) * 100) : 0;
+      const encouragement =
+        rate >= 80
+          ? "🏆 Bravo ! Tu maîtrises très bien l'histoire des hommes préhistoriques !"
+          : rate >= 50
+          ? "👏 Beau parcours ! Encore quelques repères à consolider pour tout maîtriser."
+          : "💪 Bon début ! Regarde la carte mentale et les fiches mémo puis réessaie.";
+
+      sumCard.innerHTML = `
+        <h2>🏁 Bilan de ta session</h2>
+        <p style="font-size: 1.05rem; font-weight: 600; color: var(--primary-dark); margin: 0.5rem 0 1rem;">${encouragement}</p>
+        <div class="dashboard-bar">
+          <div class="stat-tile"><div class="label">Score final</div><div class="value">${score} / ${maxPoints} pts</div></div>
+          <div class="stat-tile"><div class="label">Réussite</div><div class="value">${rate} %</div></div>
+          <div class="stat-tile"><div class="label">Correctes</div><div class="value">${correctCount}</div></div>
+          <div class="stat-tile"><div class="label">Incorrectes</div><div class="value">${wrongCount}</div></div>
+        </div>
+        <p><strong>✅ Notions maîtrisées :</strong> ${mastered.size ? Array.from(mastered).join(", ") : "Aucune pour l'instant"}</p>
+        <p style="margin-top: 0.35rem;"><strong>📌 Notions à revoir :</strong> ${toReview.size ? Array.from(toReview).join(", ") : "Aucune, bravo !"}</p>
+        <div class="actions-row">
+          <button class="btn-primary" onclick="restartGame()">🔄 Recommencer le jeu</button>
+          ${failedIds.length > 0 ? `<button class="btn-accent" onclick="retryFailed(${JSON.stringify(failedIds)})">🎯 Refaire uniquement les questions échouées (${failedIds.length})</button>` : ""}
+          <button class="btn-secondary" onclick="showScreen('screen-revision'); switchRevisionTab('mm');">🗺️ Carte mentale</button>
+          <button class="btn-secondary" onclick="showScreen('screen-revision'); switchRevisionTab('memo');">📒 Fiches mémo</button>
+        </div>
+      `;
+    }
+
+    function restartGame() {
+      appState.sessionAnswers = {};
+      appState.currentIndex = 0;
+      appState.sessionStartedAt = Date.now();
+      appState.reviewOnlyIds = null;
+      persistInProgress();
+      updateDashboard();
+      renderQuestionOrSummary();
+    }
+
+    function retryFailed(ids) {
+      appState.reviewOnlyIds = ids;
+      ids.forEach(id => delete appState.sessionAnswers[id]);
+      appState.currentIndex = 0;
+      appState.sessionStartedAt = Date.now();
+      persistInProgress();
+      updateDashboard();
+      renderQuestionOrSummary();
+    }
+
+    /* =====================================================================
+       RÉVISION : CARTE MENTALE & MÉMO
+       ===================================================================== */
+    function switchRevisionTab(tab) {
+      document.getElementById("revision-mm").style.display = tab === "mm" ? "block" : "none";
+      document.getElementById("revision-memo").style.display = tab === "memo" ? "block" : "none";
+      document.getElementById("tab-mm").className = tab === "mm" ? "btn-primary" : "btn-secondary";
+      document.getElementById("tab-memo").className = tab === "memo" ? "btn-primary" : "btn-secondary";
+    }
+
+    function showMmDetail(title, text) {
+      const box = document.getElementById("mm-detail");
+      box.className = "feedback-box ok";
+      box.innerHTML = `<strong>${title} :</strong> ${text}`;
+    }
+
+    /* =====================================================================
+       ESPACE ENSEIGNANT
+       ===================================================================== */
+    async function hashSecret(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function openTeacherSpace() {
+      showScreen("screen-teacher");
+      const savedHash = localStorage.getItem(STORAGE_KEY_TEACHER_HASH);
+      const msg = document.getElementById("teacher-auth-msg");
+      const confirmGroup = document.getElementById("teacher-pass-confirm-group");
+      const btn = document.getElementById("teacher-auth-btn");
+
+      if (!savedHash) {
+        msg.textContent = "Première visite : définissez votre mot de passe enseignant (il sera conservé sur ce navigateur).";
+        confirmGroup.style.display = "block";
+        btn.textContent = "Créer le mot de passe et ouvrir";
+      } else {
+        msg.textContent = "Saisissez votre mot de passe enseignant pour consulter les résultats de la classe.";
+        confirmGroup.style.display = "none";
+        btn.textContent = "Accéder au tableau de bord";
+      }
+    }
+
+    async function handleTeacherAuth(e) {
+      e.preventDefault();
+      const pass = document.getElementById("teacher-pass").value;
+      const savedHash = localStorage.getItem(STORAGE_KEY_TEACHER_HASH);
+
+      if (!savedHash) {
+        const confirmPass = document.getElementById("teacher-pass-confirm").value;
+        if (pass.length < 4 || pass !== confirmPass) {
+          alert("Veuillez saisir deux mots de passe identiques d'au moins 4 caractères.");
+          return;
+        }
+        const h = await hashSecret(pass);
+        localStorage.setItem(STORAGE_KEY_TEACHER_HASH, h);
+        unlockTeacherPanel();
+      } else {
+        const h = await hashSecret(pass);
+        if (h !== savedHash) {
+          alert("Mot de passe incorrect.");
+          return;
+        }
+        unlockTeacherPanel();
+      }
+      document.getElementById("teacher-pass").value = "";
+      document.getElementById("teacher-pass-confirm").value = "";
+    }
+
+    function unlockTeacherPanel() {
+      document.getElementById("teacher-auth-card").style.display = "none";
+      document.getElementById("teacher-panel").style.display = "block";
+      renderClassStats();
+      renderTeacherTable();
+    }
+
+    function lockTeacher() {
+      document.getElementById("teacher-panel").style.display = "none";
+      document.getElementById("teacher-auth-card").style.display = "block";
+    }
+
+    function renderClassStats() {
+      const db = loadStudentsDB();
+      const students = Object.values(db);
+      const completedAttempts = [];
+      const topicStats = {};
+
+      QUESTIONS.forEach(q => {
+        topicStats[q.topic] = { ok: 0, total: 0 };
+      });
+
+      students.forEach(s => {
+        (s.attempts || []).forEach(att => {
+          completedAttempts.push(att);
+          Object.entries(att.answers || {}).forEach(([qId, ans]) => {
+            const q = QUESTIONS.find(item => item.id === qId);
+            if (q && topicStats[q.topic]) {
+              topicStats[q.topic].total++;
+              if (ans.correct) topicStats[q.topic].ok++;
+            }
+          });
+        });
+      });
+
+      const participantCount = students.filter(s => (s.attempts && s.attempts.length > 0) || s.inProgress).length;
+      const avgRate = completedAttempts.length
+        ? Math.round(completedAttempts.reduce((acc, a) => acc + a.rate, 0) / completedAttempts.length)
+        : 0;
+      const bestRate = completedAttempts.length
+        ? Math.max(...completedAttempts.map(a => a.rate))
+        : 0;
+
+      document.getElementById("class-stats").innerHTML = `
+        <div class="stat-tile"><div class="label">Élèves actifs</div><div class="value">${participantCount}</div></div>
+        <div class="stat-tile"><div class="label">Moyenne classe</div><div class="value">${avgRate} %</div></div>
+        <div class="stat-tile"><div class="label">Meilleur résultat</div><div class="value">${bestRate} %</div></div>
+        <div class="stat-tile"><div class="label">Tentatives finies</div><div class="value">${completedAttempts.length}</div></div>
+      `;
+
+      const rankedTopics = Object.entries(topicStats)
+        .filter(([, v]) => v.total > 0)
+        .map(([topic, v]) => ({ topic, pct: Math.round((v.ok / v.total) * 100) }))
+        .sort((a, b) => b.pct - a.pct);
+
+      const bestTopic = rankedTopics[0] ? `${rankedTopics[0].topic} (${rankedTopics[0].pct} %)` : "—";
+      const weakestTopic = rankedTopics.length ? `${rankedTopics[rankedTopics.length - 1].topic} (${rankedTopics[rankedTopics.length - 1].pct} %)` : "—";
+
+      document.getElementById("class-insights").innerHTML = `
+        <strong>📈 Notion la mieux maîtrisée :</strong> ${bestTopic} &nbsp;|&nbsp;
+        <strong>📉 Notion à retravailler en classe :</strong> ${weakestTopic}
+      `;
+    }
+
+    function renderTeacherTable() {
+      const db = loadStudentsDB();
+      const query = (document.getElementById("search-student")?.value || "").trim().toLowerCase();
+      const sortMode = document.getElementById("sort-students")?.value || "recent";
+
+      let rows = Object.values(db)
+        .filter(s => `${s.firstName} ${s.lastName}`.toLowerCase().includes(query))
+        .map(s => {
+          const lastAtt = (s.attempts && s.attempts.length) ? s.attempts[s.attempts.length - 1] : null;
+          const bestAtt = (s.attempts && s.attempts.length) ? Math.max(...s.attempts.map(a => a.rate)) : 0;
+          return { student: s, lastAtt, bestAtt };
+        });
+
+      if (sortMode === "score_desc") {
+        rows.sort((a, b) => b.bestAtt - a.bestAtt);
+      } else if (sortMode === "name_asc") {
+        rows.sort((a, b) => `${a.student.lastName} ${a.student.firstName}`.localeCompare(`${b.student.lastName} ${b.student.firstName}`));
+      }
+
+      const tbody = document.getElementById("teacher-tbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--muted);">Aucun résultat enregistré pour le moment.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(({ student, lastAtt }) => {
+        if (!lastAtt) {
+          return `<tr>
+            <td><strong>${student.firstName} ${student.lastName}</strong></td>
+            <td>En cours</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>0</td>
+            <td>—</td>
+          </tr>`;
+        }
+        return `<tr>
+          <td><strong>${student.firstName} ${student.lastName}</strong></td>
+          <td>${lastAtt.date}</td>
+          <td>${lastAtt.score} / ${lastAtt.maxPoints}</td>
+          <td>${lastAtt.rate} %</td>
+          <td>${lastAtt.correctCount} / ${lastAtt.wrongCount}</td>
+          <td>${lastAtt.elapsedSec} s</td>
+          <td>${student.attempts.length}</td>
+          <td><button class="btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.85rem;" onclick="inspectStudent('${student.firstName.replace(/'/g, "\\'")}', '${student.lastName.replace(/'/g, "\\'")}')">Voir</button></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function inspectStudent(firstName, lastName) {
+      const key = normalizeStudentKey(firstName, lastName);
+      const rec = loadStudentsDB()[key];
+      const box = document.getElementById("attempt-detail-box");
+      if (!rec || !rec.attempts || !rec.attempts.length) return;
+
+      const last = rec.attempts[rec.attempts.length - 1];
+      const historyList = rec.attempts.map((a, idx) => `Tentative ${idx + 1} (${a.date}) : ${a.rate} % (${a.score}/${a.maxPoints} pts)`).join(" • ");
+      box.style.display = "block";
+      box.innerHTML = `
+        <h4>Détail — ${rec.firstName} ${rec.lastName}</h4>
+        <p style="margin-top: 0.35rem;"><strong>Historique :</strong> ${historyList}</p>
+        <p style="margin-top: 0.35rem;"><strong>Notions maîtrisées :</strong> ${last.mastered.join(", ") || "—"}</p>
+        <p style="margin-top: 0.35rem;"><strong>Notions à revoir :</strong> ${last.toReview.join(", ") || "—"}</p>
+      `;
+    }
+
+    function exportCSV() {
+      const db = loadStudentsDB();
+      const lines = [["Prenom", "Nom", "Date", "Score", "MaxPoints", "Reussite_Pct", "Bonnes", "Erreurs", "Duree_Sec", "Notions_A_Revoir"].join(";")];
+
+      Object.values(db).forEach(s => {
+        (s.attempts || []).forEach(a => {
+          lines.push([
+            s.firstName,
+            s.lastName,
+            a.date,
+            a.score,
+            a.maxPoints,
+            a.rate,
+            a.correctCount,
+            a.wrongCount,
+            a.elapsedSec,
+            `"${(a.toReview || []).join(", ")}"`
+          ].join(";"));
+        });
+      });
+
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "resultats_hommes_prehistoriques.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllResults() {
+      if (!confirm("Voulez-vous vraiment effacer tous les résultats des élèves enregistrés sur cet appareil ?")) return;
+      localStorage.removeItem(STORAGE_KEY_STUDENTS);
+      document.getElementById("attempt-detail-box").style.display = "none";
+      renderClassStats();
+      renderTeacherTable();
+    }
+  </script>
+</body>
+</html>
